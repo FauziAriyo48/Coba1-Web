@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Santri</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="titlebar">
+      <div class="sheet-icon">S</div>
+      <h1>Data Santri</h1>
+    </header>
+
+    <nav class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Cari nama, NIS, kelas, atau status...">
+      </div>
+      <button class="primary" id="addButton">＋ Tambah Santri</button>
+      <button id="importButton">Import CSV</button>
+      <button id="exportButton">Export CSV</button>
+      <input id="csvInput" type="file" accept=".csv,text/csv">
+      <div class="toolbar-spacer"></div>
+      <span id="recordCount" style="color:#68737d;font-size:13px"></span>
+    </nav>
+
+    <div class="grid-shell">
+      <table>
+        <thead>
+          <tr>
+            <th class="row-number">No.</th>
+            <th style="width:130px">NIS</th>
+            <th style="width:230px">Nama Santri</th>
+            <th style="width:100px">Jenis Kelamin</th>
+            <th style="width:120px">Kelas</th>
+            <th style="width:150px">No. Telepon</th>
+            <th style="width:140px">Status</th>
+            <th class="action-cell">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <footer class="footer">
+      <div style="flex:1"></div>
+      <button id="prevButton">‹</button>
+      <span id="pageInfo">Halaman 1</span>
+      <button id="nextButton">›</button>
+      <select id="pageSize">
+        <option value="25">25 baris</option>
+        <option value="50">50 baris</option>
+        <option value="100">100 baris</option>
+      </select>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Tambah Santri</h2>
+        <button class="modal-close" id="closeModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="itemForm">
+        <label>NIS<input id="nis" type="text" required></label>
+        <label>Nama Santri<input id="name" type="text" required></label>
+        <label>Jenis Kelamin
+          <select id="gender" required>
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </label>
+        <label>Kelas<input id="className" type="text" required></label>
+        <label>No. Telepon<input id="phone" type="tel"></label>
+        <label>Status
+          <select id="status" required>
+            <option value="Aktif">Aktif</option>
+            <option value="Tidak Aktif">Tidak Aktif</option>
+            <option value="Lulus">Lulus</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="button" id="cancelButton">Batal</button>
+          <button class="primary" id="submitButton" type="submit">Tambah</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

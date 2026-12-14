@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#217346"/>
+  <path d="M14 12h36v40H14z" fill="#fff"/>
+  <path d="M14 24h36M14 36h36M26 12v40M38 12v40" fill="none" stroke="#217346" stroke-width="3"/>
+  <text x="32" y="58" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="9" font-weight="700" fill="#fff">SANTRI</text>
+</svg>
